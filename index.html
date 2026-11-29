@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="직접 만든 기상 영상 로테이션 재생 및 가족 아침 출석 체크 페이지" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="light dark" />
+    <title>우리집 아침 기상 체크</title>
+    <style>
+      :root {
+        --bg: #fffbeb;
+        --surface: #ffffff;
+        --surface-muted: #fcf6f0;
+        --ink: #0f172a;
+        --ink-muted: #475569;
+        --border: #f1e4d3;
+        --primary: #b45309;
+        --primary-soft: #fef3c7;
+        --primary-ink: #78350f;
+        --accent: #047857;
+        --accent-hover: #065f46;
+        --accent-soft: #d1fae5;
+        --accent-ink: #064e3b;
+        --danger: #b91c1c;
+        --danger-soft: #fee2e2;
+        --shadow-card: 0 10px 28px rgba(120, 53, 15, 0.08);
+        --radius-lg: 20px;
+        --radius-md: 14px;
+        --radius-sm: 10px;
+        --space-1: 6px;
+        --space-2: 12px;
+        --space-3: 16px;
+        --space-4: 22px;
+        --font-sans: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141210;
+          --surface: #1e1b18;
+          --surface-muted: #292420;
+          --ink: #f8fafc;
+          --ink-muted: #cbd5e1;
+          --border: #3a332c;
+          --primary: #f59e0b;
+          --primary-soft: #3b2a12;
+          --primary-ink: #fde68a;
+          --accent: #10b981;
+          --accent-hover: #059669;
+          --accent-soft: #0f2f26;
+          --accent-ink: #a7f3d0;
+          --danger: #f87171;
+          --danger-soft: #3b1717;
+          --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.45);
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        overflow-x: clip;
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .page {
+        max-width: 520px;
+        margin: 0 auto;
+        padding: var(--space-3) var(--space-3) 40px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-2);
+        margin-bottom: var(--space-3);
+      }
+
+      .date-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background-color: var(--primary-soft);
+        color: var(--primary-ink);
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+
+      .kid-switcher {
+        display: inline-flex;
+        gap: 6px;
+        padding: 4px;
+        border-radius: 999px;
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+      }
+
+      .kid-tab {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--ink-muted);
+        font-family: inherit;
+        font-size: 0.85rem;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background-color 180ms ease-out, color 180ms ease-out;
+      }
+
+      .kid-tab[aria-pressed="true"] {
+        background-color: var(--primary);
+        color: #ffffff;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .kid-tab[aria-pressed="true"] {
+          color: #141210;
+        }
+      }
+
+      .card {
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card);
+        padding: var(--space-4);
+        margin-bottom: var(--space-3);
+      }
+
+      .hero-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: var(--space-2);
+        margin-bottom: var(--space-3);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 1.45rem;
+        line-height: 1.3;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+        word-break: keep-all;
+      }
+
+      .subtitle {
+        margin: 4px 0 0;
+        color: var(--ink-muted);
+        font-size: 0.92rem;
+        word-break: keep-all;
+      }
+
+      .streak-badge {
+        flex-shrink: 0;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-width: 76px;
+        padding: 8px 10px;
+        border-radius: var(--radius-md);
+        background-color: var(--primary-soft);
+        color: var(--primary-ink);
+        text-align: center;
+      }
+
+      .streak-num {
+        font-size: 1.25rem;
+        font-weight: 800;
+        line-height: 1.1;
+      }
+
+      .streak-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        margin-top: 2px;
+      }
+
+      .video-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-2);
+        margin-bottom: var(--space-2);
+      }
+
+      .video-title {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 700;
+        text-wrap: balance;
+        word-break: keep-all;
+      }
+
+      .rotation-tag {
+        flex-shrink: 0;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background-color: var(--surface-muted);
+        color: var(--ink-muted);
+        border: 1px solid var(--border);
+      }
+
+      .video-frame {
+        position: relative;
+        width: 100%;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        background-color: #0f172a;
+        border: 1px solid var(--border);
+        aspect-ratio: 16 / 9;
+      }
+
+      .video-frame video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background-color: #0f172a;
+      }
+
+      .fallback-box {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        height: 100%;
+        padding: var(--space-3);
+        text-align: center;
+        background-color: var(--surface-muted);
+        color: var(--ink);
+      }
+
+      .fallback-box.is-visible {
+        display: flex;
+      }
+
+      .fallback-box p {
+        margin: 0;
+        font-size: 0.88rem;
+        color: var(--ink-muted);
+        word-break: keep-all;
+      }
+
+      .fallback-code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.8rem;
+        padding: 4px 8px;
+        border-radius: 6px;
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--ink);
+      }
+
+      .demo-btn {
+        appearance: none;
+        border: 1px solid var(--primary);
+        background-color: var(--primary-soft);
+        color: var(--primary-ink);
+        font-family: inherit;
+        font-size: 0.85rem;
+        font-weight: 700;
+        padding: 8px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: transform 160ms ease-out, background-color 160ms ease-out;
+      }
+
+      .demo-btn:active {
+        transform: scale(0.98);
+      }
+
+      .watch-meter {
+        margin-top: var(--space-2);
+      }
+
+      .watch-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.84rem;
+        color: var(--ink-muted);
+        margin-bottom: 6px;
+      }
+
+      .meter-track {
+        position: relative;
+        height: 10px;
+        border-radius: 999px;
+        background-color: var(--surface-muted);
+        border: 1px solid var(--border);
+        overflow: hidden;
+      }
+
+      .meter-fill {
+        position: absolute;
+        inset: 0;
+        background-color: var(--accent);
+        transform-origin: left center;
+        transform: scaleX(0);
+        transition: transform 180ms ease-out;
+      }
+
+      .note-box {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: var(--space-3);
+        padding: var(--space-2) var(--space-3);
+        border-radius: var(--radius-md);
+        background-color: var(--surface-muted);
+        border: 1px solid var(--border);
+      }
+
+      .note-box p {
+        margin: 0;
+        font-size: 0.92rem;
+        word-break: keep-all;
+      }
+
+      .cta-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        margin-top: var(--space-3);
+        padding: 15px 18px;
+        border: 0;
+        border-radius: var(--radius-md);
+        background-color: var(--accent);
+        color: #ffffff;
+        font-family: inherit;
+        font-size: 1.02rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition: background-color 180ms ease-out, transform 160ms ease-out, opacity 180ms ease-out;
+      }
+
+      .cta-btn:hover:not(:disabled) {
+        background-color: var(--accent-hover);
+      }
+
+      .cta-btn:active:not(:disabled) {
+        transform: scale(0.99);
+      }
+
+      .cta-btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .cta-btn {
+          color: #052e16;
+        }
+      }
+
+      .status-banner {
+        display: none;
+        margin-top: var(--space-2);
+        padding: 12px 14px;
+        border-radius: var(--radius-sm);
+        font-size: 0.88rem;
+        font-weight: 600;
+        word-break: keep-all;
+      }
+
+      .status-banner.is-visible {
+        display: block;
+      }
+
+      .status-banner.is-success {
+        background-color: var(--accent-soft);
+        color: var(--accent-ink);
+      }
+
+      .status-banner.is-error {
+        background-color: var(--danger-soft);
+        color: var(--danger);
+      }
+
+      .resend-btn {
+        display: none;
+        width: 100%;
+        margin-top: 8px;
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        background-color: var(--surface-muted);
+        color: var(--ink-muted);
+        font-family: inherit;
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 160ms ease-out, color 160ms ease-out;
+      }
+
+      .resend-btn.is-visible {
+        display: block;
+      }
+
+      .resend-btn:hover:not(:disabled) {
+        color: var(--ink);
+      }
+
+      .section-title {
+        margin: 0 0 var(--space-2);
+        font-size: 0.95rem;
+        font-weight: 800;
+        text-wrap: balance;
+      }
+
+      .week-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+      }
+
+      .day-cell {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 8px 4px;
+        border-radius: var(--radius-sm);
+        background-color: var(--surface-muted);
+        border: 1px solid var(--border);
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+      }
+
+      .day-cell.is-today {
+        border-color: var(--primary);
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      .day-dot {
+        width: 24px;
+        height: 24px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--ink-muted);
+      }
+
+      .day-cell.is-done .day-dot {
+        background-color: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .day-cell.is-done .day-dot {
+          color: #052e16;
+        }
+      }
+
+      .reward-foot {
+        margin: var(--space-2) 0 0;
+        font-size: 0.84rem;
+        color: var(--ink-muted);
+        word-break: keep-all;
+      }
+
+      .icon {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+      }
+
+      button:focus-visible,
+      video:focus-visible {
+        outline: 3px solid var(--primary);
+        outline-offset: 2px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <span class="date-pill" id="todayLabel">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <span id="todayText">오늘</span>
+        </span>
+        <div class="kid-switcher" role="group" aria-label="아이 선택" id="kidSwitcher"></div>
+      </header>
+
+      <section class="card" aria-labelledby="greetingTitle">
+        <div class="hero-head">
+          <div>
+            <h1 id="greetingTitle">좋은 아침!</h1>
+            <p class="subtitle" id="kidBadge">오늘의 기상 영상을 보고 완료를 눌러주세요.</p>
+          </div>
+          <div class="streak-badge" aria-label="연속 출석 일수">
+            <span class="streak-num" id="streakCount">0일</span>
+            <span class="streak-label">연속 출석</span>
+          </div>
+        </div>
+
+        <div class="video-header">
+          <h2 class="video-title" id="videoTitle">오늘의 기상 영상</h2>
+          <span class="rotation-tag" id="rotationTag">1 / 5</span>
+        </div>
+
+        <div class="video-frame">
+          <video
+            id="morningVideo"
+            controls
+            playsinline
+            preload="metadata"
+            aria-label="오늘의 기상 영상 플레이어"
+          ></video>
+          <div class="fallback-box" id="videoFallback">
+            <p><strong>영상 파일이 아직 등록되지 않았습니다.</strong></p>
+            <p>직접 만든 MP4 파일을 아래 위치에 넣으면 유튜브 없이 바로 재생됩니다.</p>
+            <span class="fallback-code" id="expectedFilePath">web/videos/morning_01.mp4</span>
+            <button type="button" class="demo-btn" id="demoWatchBtn">로컬 테스트용 3초 시청 시뮬레이션</button>
+          </div>
+        </div>
+
+        <div class="watch-meter">
+          <div class="watch-row">
+            <span id="watchHint">영상을 끝까지(또는 10초 이상) 보면 완료 버튼이 열립니다.</span>
+            <strong id="watchPercent">0%</strong>
+          </div>
+          <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meterTrack">
+            <div class="meter-fill" id="meterFill"></div>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <p id="dailyNote">오늘 준비물을 한 번 확인해 보세요.</p>
+        </div>
+
+        <button type="button" class="cta-btn" id="completeBtn" disabled>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M20 6L9 17l-5-5"></path>
+          </svg>
+          <span id="completeBtnLabel">영상 시청 후 기상 완료</span>
+        </button>
+
+        <button type="button" class="resend-btn" id="resendBtn">시트에 안 보이면 다시 전송하기</button>
+
+        <div class="status-banner" id="statusBanner" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card" aria-labelledby="weekTitle">
+        <h2 class="section-title" id="weekTitle">이번 주 기상 기록</h2>
+        <div class="week-grid" id="weekGrid"></div>
+        <p class="reward-foot" id="rewardFoot"></p>
+      </section>
+    </main>
+
+    <script src="./config.js"></script>
+    <script>
+      (() => {
+        const cfg = window.MORNING_CONFIG;
+        if (!cfg) return;
+
+        const DAY_NAMES = ["일", "월", "화", "수", "목", "금", "토"];
+        const STORAGE_PREFIX = "family_morning_checkin_v1_";
+
+        function getKstDateString(offsetDays = 0) {
+          const now = new Date();
+          const kstMs = now.getTime() + 9 * 60 * 60 * 1000 + offsetDays * 86400000;
+          const kst = new Date(kstMs);
+          const y = kst.getUTCFullYear();
+          const m = String(kst.getUTCMonth() + 1).padStart(2, "0");
+          const d = String(kst.getUTCDate()).padStart(2, "0");
+          return `${y}-${m}-${d}`;
+        }
+
+        function parseIsoDate(iso) {
+          const [y, m, d] = iso.split("-").map(Number);
+          return new Date(Date.UTC(y, m - 1, d));
+        }
+
+        function formatKoreanDate(iso) {
+          const dt = parseIsoDate(iso);
+          const m = dt.getUTCMonth() + 1;
+          const d = dt.getUTCDate();
+          const dow = DAY_NAMES[dt.getUTCDay()];
+          return `${m}월 ${d}일 (${dow})`;
+        }
+
+        function daysBetween(startIso, endIso) {
+          const diff = parseIsoDate(endIso).getTime() - parseIsoDate(startIso).getTime();
+          return Math.floor(diff / 86400000);
+        }
+
+        function loadHistory(kidId) {
+          try {
+            const raw = localStorage.getItem(STORAGE_PREFIX + kidId);
+            return raw ? JSON.parse(raw) : {};
+          } catch {
+            return {};
+          }
+        }
+
+        function saveHistory(kidId, history) {
+          try {
+            localStorage.setItem(STORAGE_PREFIX + kidId, JSON.stringify(history));
+          } catch {
+            // private browsing fallback
+          }
+        }
+
+        function computeStreak(history, todayIso) {
+          let streak = 0;
+          let cursor = todayIso;
+          if (!history[cursor]) {
+            const yDt = new Date(parseIsoDate(todayIso).getTime() - 86400000);
+            cursor = yDt.toISOString().slice(0, 10);
+          }
+          while (history[cursor]) {
+            streak += 1;
+            const prevDt = new Date(parseIsoDate(cursor).getTime() - 86400000);
+            cursor = prevDt.toISOString().slice(0, 10);
+          }
+          return streak;
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const allKidIds = Object.keys(cfg.kids);
+        const paramKid = params.get("kid");
+        // ?kid=hs 처럼 한 아이로 열면 그 아이만, ?kid=mom(또는 kid 없음)이면 모든 아이를 탭으로 보여준다.
+        const isSingleKid = Boolean(paramKid && cfg.kids[paramKid]);
+        const kidIds = isSingleKid ? [paramKid] : allKidIds;
+        let activeKidId = isSingleKid ? paramKid : allKidIds[0];
+        // 운영 모드(demoMode=false)에서는 ?date= 조작을 차단하고 항상 오늘(KST) 날짜만 사용
+        const allowDateParam = Boolean(cfg.demoMode);
+        const todayIso =
+          allowDateParam && /^\d{4}-\d{2}-\d{2}$/.test(params.get("date") || "")
+            ? params.get("date")
+            : getKstDateString(0);
+        const urlFamilyKey = params.get("k") || cfg.familyKey || "";
+
+        // 평일(월~금)만 센다: 기준일(Day1)부터 오늘 전날까지 지나간 평일 수 = 오늘 영상 순번
+        function weekdaysBetween(startIso, endIso) {
+          const total = daysBetween(startIso, endIso);
+          if (total <= 0) return 0;
+          let count = 0;
+          const startMs = parseIsoDate(startIso).getTime();
+          for (let i = 0; i < total; i += 1) {
+            const dow = new Date(startMs + i * 86400000).getUTCDay();
+            if (dow !== 0 && dow !== 6) count += 1;
+          }
+          return count;
+        }
+        const dayOffset = weekdaysBetween(cfg.rotationStartDate, todayIso);
+
+        function videoListFor(kidId) {
+          const own = cfg.kids[kidId] && cfg.kids[kidId].videos;
+          return own && own.length ? own : cfg.videos || [];
+        }
+        function videoFor(kidId) {
+          const list = videoListFor(kidId);
+          const index = list.length > 0 ? dayOffset % list.length : 0;
+          const video = list[index] || {
+            id: "v01",
+            title: "오늘의 기상 영상",
+            file: "./videos/morning_01.mp4",
+            note: "좋은 아침입니다!",
+          };
+          return { video, index, total: list.length };
+        }
+        let todayVideo = videoFor(activeKidId).video;
+
+        // DOM references
+        const todayText = document.getElementById("todayText");
+        const kidSwitcher = document.getElementById("kidSwitcher");
+        const greetingTitle = document.getElementById("greetingTitle");
+        const kidBadge = document.getElementById("kidBadge");
+        const streakCount = document.getElementById("streakCount");
+        const videoTitle = document.getElementById("videoTitle");
+        const rotationTag = document.getElementById("rotationTag");
+        const videoEl = document.getElementById("morningVideo");
+        const videoFallback = document.getElementById("videoFallback");
+        const expectedFilePath = document.getElementById("expectedFilePath");
+        const demoWatchBtn = document.getElementById("demoWatchBtn");
+        const watchHint = document.getElementById("watchHint");
+        const watchPercent = document.getElementById("watchPercent");
+        const meterTrack = document.getElementById("meterTrack");
+        const meterFill = document.getElementById("meterFill");
+        const dailyNote = document.getElementById("dailyNote");
+        const completeBtn = document.getElementById("completeBtn");
+        const completeBtnLabel = document.getElementById("completeBtnLabel");
+        const resendBtn = document.getElementById("resendBtn");
+        const statusBanner = document.getElementById("statusBanner");
+        const weekGrid = document.getElementById("weekGrid");
+        const rewardFoot = document.getElementById("rewardFoot");
+
+        let watchedSeconds = 0;
+        let lastTime = 0;
+        let requiredSeconds = cfg.minWatchSeconds;
+        let unlocked = false;
+        let demoTimer = null;
+
+        todayText.textContent = formatKoreanDate(todayIso);
+        if (isSingleKid) kidSwitcher.style.display = "none";
+
+        // 활성 아이에 맞춰 오늘 영상을 고르고, 바뀌었으면 플레이어를 새로 불러온다.
+        function applyVideoForActiveKid() {
+          const picked = videoFor(activeKidId);
+          const changed = picked.video.file !== todayVideo.file || !videoEl.getAttribute("src");
+          todayVideo = picked.video;
+          videoTitle.textContent = todayVideo.title;
+          rotationTag.textContent = `${picked.index + 1} / ${picked.total}`;
+          expectedFilePath.textContent = todayVideo.file.replace("./", "web/");
+          if (!cfg.demoMode && changed) {
+            watchedSeconds = 0;
+            lastTime = 0;
+            unlocked = false;
+            requiredSeconds = cfg.minWatchSeconds;
+            videoEl.src = todayVideo.file;
+          }
+        }
+
+        function showStatus(message, isError = false) {
+          statusBanner.textContent = message;
+          statusBanner.classList.add("is-visible");
+          statusBanner.classList.toggle("is-error", isError);
+          statusBanner.classList.toggle("is-success", !isError);
+        }
+
+        function hideStatus() {
+          statusBanner.classList.remove("is-visible", "is-error", "is-success");
+        }
+
+        function updateProgressUI() {
+          const ratio = Math.min(1, requiredSeconds > 0 ? watchedSeconds / requiredSeconds : 1);
+          const pct = Math.round(ratio * 100);
+          watchPercent.textContent = `${pct}%`;
+          meterTrack.setAttribute("aria-valuenow", String(pct));
+          meterFill.style.transform = `scaleX(${ratio})`;
+
+          const history = loadHistory(activeKidId);
+          const todayRec = history[todayIso];
+          const syncStatus = todayRec ? todayRec.syncStatus || "local" : "";
+          const isPending = Boolean(todayRec && syncStatus === "pending");
+          const isConfirmed = Boolean(todayRec && syncStatus !== "pending");
+
+          resendBtn.classList.toggle("is-visible", Boolean(isConfirmed && cfg.sheetsWebhookUrl));
+
+          if (isPending) {
+            completeBtn.disabled = false;
+            completeBtnLabel.textContent = `전송 대기 중 (${todayRec.time}) · 시트 다시 전송`;
+            watchHint.textContent = "시트 전송이 완료되지 않았습니다. 아래 버튼으로 다시 시도하세요.";
+            return;
+          }
+
+          if (isConfirmed) {
+            completeBtn.disabled = true;
+            completeBtnLabel.textContent =
+              syncStatus === "sent"
+                ? `오늘 기상 전송 요청됨 (${todayRec.time})`
+                : `오늘 기상 완료 (${todayRec.time})`;
+            watchHint.textContent =
+              syncStatus === "sent"
+                ? "시트 전송을 요청했습니다. 시트에 안 보이면 아래 다시 전송을 누르세요."
+                : "오늘 출석이 로컬에 기록되었습니다.";
+            return;
+          }
+
+          if (ratio >= 1 || unlocked) {
+            unlocked = true;
+            completeBtn.disabled = false;
+            completeBtnLabel.textContent = `${cfg.kids[activeKidId].name} · 오늘 기상 완료 누르기`;
+            watchHint.textContent = "시청 완료! 아래 버튼을 눌러 출석을 기록하세요.";
+          } else {
+            const remain = Math.max(1, Math.ceil(requiredSeconds - watchedSeconds));
+            completeBtn.disabled = true;
+            completeBtnLabel.textContent = `영상 ${remain}초 더 보면 완료 가능`;
+            watchHint.textContent = `영상을 끝까지(또는 ${Math.ceil(requiredSeconds)}초 이상) 보면 버튼이 열립니다.`;
+          }
+        }
+
+        function renderWeekGrid(history) {
+          const todayDt = parseIsoDate(todayIso);
+          const dow = todayDt.getUTCDay();
+          const mondayOffset = dow === 0 ? -6 : 1 - dow;
+          const cells = [];
+
+          for (let i = 0; i < 7; i += 1) {
+            const dt = new Date(todayDt.getTime() + (mondayOffset + i) * 86400000);
+            const iso = dt.toISOString().slice(0, 10);
+            const done = Boolean(history[iso]);
+
+            const cell = document.createElement("div");
+            cell.className = "day-cell";
+            if (iso === todayIso) cell.classList.add("is-today");
+            if (done) cell.classList.add("is-done");
+
+            const dayName = document.createElement("span");
+            dayName.textContent = DAY_NAMES[dt.getUTCDay()];
+
+            const dot = document.createElement("span");
+            dot.className = "day-dot";
+            dot.setAttribute("aria-label", done ? "완료" : "미완료");
+            dot.textContent = done ? "✓" : String(dt.getUTCDate());
+
+            cell.append(dayName, dot);
+            cells.push(cell);
+          }
+
+          weekGrid.replaceChildren(...cells);
+        }
+
+        function renderKidTabs() {
+          const buttons = kidIds.map((id) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "kid-tab";
+            btn.textContent = cfg.kids[id].name;
+            btn.setAttribute("aria-pressed", String(id === activeKidId));
+            btn.addEventListener("click", () => {
+              activeKidId = id;
+              hideStatus();
+              renderAll();
+            });
+            return btn;
+          });
+          kidSwitcher.replaceChildren(...buttons);
+        }
+
+        function renderAll() {
+          const kid = cfg.kids[activeKidId];
+          const history = loadHistory(activeKidId);
+          const streak = computeStreak(history, todayIso);
+
+          renderKidTabs();
+          applyVideoForActiveKid();
+          greetingTitle.textContent = `${kid.name}, 좋은 아침!`;
+          kidBadge.textContent = kid.badge;
+          streakCount.textContent = `${streak}일`;
+          dailyNote.textContent = todayVideo.note ? `${todayVideo.note} · ${kid.dailyNote}` : kid.dailyNote;
+          rewardFoot.textContent = `목표 ${kid.goalDays}일 연속 (${kid.rewardText})`;
+
+          renderWeekGrid(history);
+          updateProgressUI();
+        }
+
+        // Video player setup
+        if (cfg.demoMode) {
+          videoEl.style.display = "none";
+          videoFallback.classList.add("is-visible");
+        }
+        // 운영 모드의 영상 src는 renderAll() → applyVideoForActiveKid()에서 설정한다.
+
+        videoEl.addEventListener("loadedmetadata", () => {
+          videoEl.style.display = "block";
+          videoFallback.classList.remove("is-visible");
+          if (Number.isFinite(videoEl.duration) && videoEl.duration > 0) {
+            requiredSeconds = Math.min(cfg.minWatchSeconds, Math.max(2, videoEl.duration * 0.8));
+          }
+          updateProgressUI();
+        });
+
+        videoEl.addEventListener("error", () => {
+          videoEl.style.display = "none";
+          videoFallback.classList.add("is-visible");
+        });
+
+        videoEl.addEventListener("timeupdate", () => {
+          const current = videoEl.currentTime;
+          if (current > lastTime && current - lastTime <= 1.5) {
+            watchedSeconds += current - lastTime;
+          }
+          lastTime = current;
+          updateProgressUI();
+        });
+
+        videoEl.addEventListener("ended", () => {
+          watchedSeconds = Math.max(watchedSeconds, requiredSeconds);
+          unlocked = true;
+          updateProgressUI();
+        });
+
+        // Local preview simulation when MP4 file is not yet placed
+        demoWatchBtn.addEventListener("click", () => {
+          if (demoTimer) return;
+          requiredSeconds = 3;
+          watchedSeconds = 0;
+          demoWatchBtn.disabled = true;
+          demoWatchBtn.textContent = "시청 시뮬레이션 중 (3초)...";
+          demoTimer = window.setInterval(() => {
+            watchedSeconds += 0.3;
+            if (watchedSeconds >= requiredSeconds) {
+              watchedSeconds = requiredSeconds;
+              unlocked = true;
+              window.clearInterval(demoTimer);
+              demoTimer = null;
+              demoWatchBtn.textContent = "시뮬레이션 완료!";
+            }
+            updateProgressUI();
+          }, 300);
+        });
+
+        async function submitCheckin(isRetry = false) {
+          const kid = cfg.kids[activeKidId];
+          const history = loadHistory(activeKidId);
+          const existing = history[todayIso];
+          const now = new Date();
+          const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+          const hh = String(kst.getUTCHours()).padStart(2, "0");
+          const mm = String(kst.getUTCMinutes()).padStart(2, "0");
+          const timeStr = isRetry && existing && existing.time ? existing.time : `${hh}:${mm}`;
+          const watched = isRetry && existing ? existing.watchedSeconds : Math.round(watchedSeconds);
+
+          if (!cfg.sheetsWebhookUrl) {
+            history[todayIso] = {
+              time: timeStr,
+              videoId: todayVideo.id,
+              watchedSeconds: watched,
+              syncStatus: "local",
+            };
+            saveHistory(activeKidId, history);
+            const newStreak = computeStreak(history, todayIso);
+            renderAll();
+            showStatus(
+              `로컬 테스트 기록 완료 (${kid.name} · ${timeStr} · ${newStreak}일 연속). 구글 시트 URL을 연결하면 시트에 전송됩니다.`
+            );
+            return;
+          }
+
+          // 전송 전 pending 상태로 먼저 저장해 실패 시 재시도 가능하게 유지
+          history[todayIso] = {
+            time: timeStr,
+            videoId: todayVideo.id,
+            watchedSeconds: watched,
+            syncStatus: "pending",
+          };
+          saveHistory(activeKidId, history);
+          const projectedStreak = computeStreak(history, todayIso);
+
+          const payload = {
+            familyKey: urlFamilyKey,
+            date: todayIso,
+            dayOfWeek: DAY_NAMES[parseIsoDate(todayIso).getUTCDay()],
+            kidId: kid.id,
+            kidName: kid.name,
+            checkedAt: timeStr,
+            videoId: todayVideo.id,
+            videoTitle: todayVideo.title,
+            watchedSeconds: watched,
+            streakDays: projectedStreak,
+          };
+
+          completeBtn.disabled = true;
+          resendBtn.disabled = true;
+          completeBtnLabel.textContent = "구글 시트로 전송 중...";
+          try {
+            await fetch(cfg.sheetsWebhookUrl, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify(payload),
+            });
+            history[todayIso].syncStatus = "sent";
+            saveHistory(activeKidId, history);
+            showStatus(
+              `${kid.name} 전송 요청 완료 (${timeStr} · ${projectedStreak}일 연속). 브라우저 보안 제약(no-cors)으로 응답 확인은 불가하니 구글 시트 '출석기록'에서 최종 반영을 확인하세요.`
+            );
+          } catch (err) {
+            history[todayIso].syncStatus = "pending";
+            saveHistory(activeKidId, history);
+            showStatus(
+              `구글 시트 전송에 실패했습니다(대기 상태 유지). 네트워크 확인 후 다시 눌러 주세요. (${err.message})`,
+              true
+            );
+          } finally {
+            resendBtn.disabled = false;
+            renderAll();
+          }
+        }
+
+        completeBtn.addEventListener("click", () => {
+          const history = loadHistory(activeKidId);
+          const isPending = Boolean(history[todayIso] && history[todayIso].syncStatus === "pending");
+          submitCheckin(isPending);
+        });
+
+        resendBtn.addEventListener("click", () => {
+          submitCheckin(true);
+        });
+
+        renderAll();
+      })();
+    </script>
+  </body>
+</html>

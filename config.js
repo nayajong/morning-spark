@@ -1,0 +1,50 @@
+/**
+ * 가족 아침 기상 웹페이지 설정 파일
+ * - 영상은 web/videos/hs/(고1), web/videos/ms/(중1)에 넣고 아래 각 아이의 videos 목록에 한 줄씩 추가합니다.
+ * - 순서는 평일(월~금) 기준으로 셉니다. rotationStartDate(월요일)가 Day1이고, 목록 끝에 닿으면 Day1부터 반복합니다.
+ * - 카톡 링크: ?kid=hs(고1), ?kid=ms(중1), ?kid=mom(엄마: 두 영상을 탭으로 모두 보기)
+ * - 이 저장소는 공개됩니다. 실명·학교 등 개인 정보를 넣지 마세요.
+ */
+window.MORNING_CONFIG = {
+  familyTitle: "우리집 아침 기상 체크",
+  demoMode: false,
+  // 평일 순서 기준일(월요일) = Day1
+  rotationStartDate: "2026-11-30",
+  // 최소 시청 시간(초). 영상 길이가 이보다 짧으면 영상 길이의 80% 시청 시 완료 버튼이 열립니다.
+  minWatchSeconds: 10,
+  familyKey: "",
+  // Google Apps Script 웹앱 배포 URL (비워두면 기록은 각자 폰 브라우저에만 남음)
+  sheetsWebhookUrl: "",
+  // ?kid=mom 으로 열면 아래 아이들을 탭으로 모두 볼 수 있습니다.
+  viewerAll: ["mom"],
+  kids: {
+    hs: {
+      id: "hs",
+      name: "고1",
+      badge: "고1 아침 루틴",
+      goalDays: 5,
+      rewardText: "5일 연속 달성 시 약속 보상",
+      dailyNote: "눈뜨자마자 물 한 잔 마시고, 오늘 준비물 챙기기",
+      videos: [
+        { id: "hs01", title: "AI가 3초 만에 답 써줄 때", file: "./videos/hs/day1.mp4", note: "오늘 첫 문제, 네 생각 한 줄 먼저!" },
+        { id: "hs02", title: "AI 숙제 = 헬스장 대리 리프팅", file: "./videos/hs/day2.mp4", note: "오늘 네 뇌가 직접 든 무게는?" },
+        { id: "hs03", title: "부자 룩 vs 결제 버튼", file: "./videos/hs/day3.mp4", note: "지갑 여는 쪽? 판 짜는 쪽?" },
+      ],
+    },
+    ms: {
+      id: "ms",
+      name: "중1",
+      badge: "중1 아침 루틴",
+      goalDays: 5,
+      rewardText: "5일 연속 달성 시 약속 보상",
+      dailyNote: "세수하고 가방 챙기기, 오늘도 힘내자",
+      videos: [
+        { id: "ms01", title: "아침 3분, 무료 알바", file: "./videos/ms/day1.mp4", note: "첫 3분은 네가 먼저 챙기기!" },
+        { id: "ms02", title: "기타 F코드 지직 소리의 비밀", file: "./videos/ms/day2.mp4", note: "막히는 소리 = 전선 깔리는 소리" },
+        { id: "ms03", title: "쪽팔린 3초 리플레이", file: "./videos/ms/day3.mp4", note: "3초만 뜯어보고 다음 판 이기기" },
+      ],
+    },
+  },
+  // 아이별 videos가 없을 때 쓰는 공통 목록
+  videos: [],
+};

@@ -813,7 +813,9 @@
             const remain = Math.max(1, Math.ceil(requiredSeconds - watchedSeconds));
             completeBtn.disabled = true;
             completeBtnLabel.textContent = `영상 ${remain}초 더 보면 완료 가능`;
-            watchHint.textContent = `영상을 끝까지(또는 ${Math.ceil(requiredSeconds)}초 이상) 보면 버튼이 열립니다.`;
+            watchHint.textContent = cfg.requireFullWatch
+              ? "영상을 끝까지 봐야 버튼이 열립니다. (건너뛴 부분은 시청 시간에 안 들어가요)"
+              : `영상을 끝까지(또는 ${Math.ceil(requiredSeconds)}초 이상) 보면 버튼이 열립니다.`;
           }
         }
 
@@ -893,7 +895,9 @@
           videoEl.style.display = "block";
           videoFallback.classList.remove("is-visible");
           if (Number.isFinite(videoEl.duration) && videoEl.duration > 0) {
-            requiredSeconds = Math.min(cfg.minWatchSeconds, Math.max(2, videoEl.duration * 0.8));
+            requiredSeconds = cfg.requireFullWatch
+              ? Math.max(2, videoEl.duration * 0.95)
+              : Math.min(cfg.minWatchSeconds, Math.max(2, videoEl.duration * 0.8));
           }
           updateProgressUI();
         });
@@ -913,8 +917,11 @@
         });
 
         videoEl.addEventListener("ended", () => {
-          watchedSeconds = Math.max(watchedSeconds, requiredSeconds);
-          unlocked = true;
+          // 끝까지 건너뛴 경우(실제 시청 부족)는 열지 않는다.
+          if (!cfg.requireFullWatch || watchedSeconds >= requiredSeconds - 2) {
+            watchedSeconds = Math.max(watchedSeconds, requiredSeconds);
+            unlocked = true;
+          }
           updateProgressUI();
         });
 

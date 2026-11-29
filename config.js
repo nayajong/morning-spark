@@ -12,6 +12,8 @@ window.MORNING_CONFIG = {
   rotationStartDate: "2026-11-30",
   // 최소 시청 시간(초). 영상 길이가 이보다 짧으면 영상 길이의 80% 시청 시 완료 버튼이 열립니다.
   minWatchSeconds: 10,
+  // true면 영상을 끝까지(95% 이상 실제 재생) 봐야 '기상 완료' 버튼이 열립니다. 건너뛴 구간은 세지 않습니다.
+  requireFullWatch: true,
   familyKey: "",
   // Google Apps Script 웹앱 배포 URL (비워두면 기록은 각자 폰 브라우저에만 남음)
   sheetsWebhookUrl: "",

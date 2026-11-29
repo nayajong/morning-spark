@@ -916,7 +916,42 @@
           updateProgressUI();
         });
 
+        // 재생을 누르면 전체 화면으로 전환한다(폰 화면이 작아서). 실패해도 일반 재생은 계속된다.
+        function isFullscreen() {
+          return Boolean(document.fullscreenElement || document.webkitFullscreenElement || videoEl.webkitDisplayingFullscreen);
+        }
+        function enterFullscreen() {
+          if (isFullscreen()) return;
+          try {
+            if (videoEl.requestFullscreen) {
+              videoEl.requestFullscreen().catch((err) => console.warn("fullscreen 실패:", err));
+            } else if (videoEl.webkitRequestFullscreen) {
+              videoEl.webkitRequestFullscreen();
+            } else if (videoEl.webkitEnterFullscreen) {
+              videoEl.webkitEnterFullscreen(); // iOS Safari
+            }
+          } catch (err) {
+            console.warn("fullscreen 실패:", err);
+          }
+        }
+        function exitFullscreen() {
+          try {
+            if (document.fullscreenElement && document.exitFullscreen) {
+              document.exitFullscreen().catch((err) => console.warn("fullscreen 해제 실패:", err));
+            } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+              document.webkitExitFullscreen();
+            } else if (videoEl.webkitDisplayingFullscreen && videoEl.webkitExitFullscreen) {
+              videoEl.webkitExitFullscreen(); // iOS Safari
+            }
+          } catch (err) {
+            console.warn("fullscreen 해제 실패:", err);
+          }
+        }
+        videoEl.addEventListener("play", enterFullscreen);
+
         videoEl.addEventListener("ended", () => {
+          // 끝나면 전체 화면을 풀어 '기상 완료' 버튼이 바로 보이게 한다.
+          exitFullscreen();
           // 끝까지 건너뛴 경우(실제 시청 부족)는 열지 않는다.
           if (!cfg.requireFullWatch || watchedSeconds >= requiredSeconds - 2) {
             watchedSeconds = Math.max(watchedSeconds, requiredSeconds);

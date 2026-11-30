@@ -6,7 +6,7 @@
     <meta name="description" content="직접 만든 기상 영상 로테이션 재생 및 가족 아침 출석 체크 페이지" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="color-scheme" content="light dark" />
-    <title>우리집 아침 기상 체크</title>
+    <title>우리집 아침 25초</title>
     <style>
       :root {
         --bg: #fffbeb;
@@ -527,7 +527,7 @@
         <div class="hero-head">
           <div>
             <h1 id="greetingTitle">좋은 아침!</h1>
-            <p class="subtitle" id="kidBadge">오늘의 기상 영상을 보고 완료를 눌러주세요.</p>
+            <p class="subtitle" id="kidBadge">오늘의 영상을 끝까지 보고 버튼을 눌러주세요.</p>
           </div>
           <div class="streak-badge" aria-label="연속 출석 일수">
             <span class="streak-num" id="streakCount">0일</span>
@@ -536,7 +536,7 @@
         </div>
 
         <div class="video-header">
-          <h2 class="video-title" id="videoTitle">오늘의 기상 영상</h2>
+          <h2 class="video-title" id="videoTitle">오늘의 영상</h2>
           <span class="rotation-tag" id="rotationTag">1 / 5</span>
         </div>
 
@@ -546,7 +546,7 @@
             controls
             playsinline
             preload="metadata"
-            aria-label="오늘의 기상 영상 플레이어"
+            aria-label="오늘의 영상 플레이어"
           ></video>
           <div class="fallback-box" id="videoFallback">
             <p><strong>영상 파일이 아직 등록되지 않았습니다.</strong></p>
@@ -578,7 +578,7 @@
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
             <path d="M20 6L9 17l-5-5"></path>
           </svg>
-          <span id="completeBtnLabel">영상 시청 후 기상 완료</span>
+          <span id="completeBtnLabel">영상 끝까지 보면 열려요</span>
         </button>
 
         <button type="button" class="resend-btn" id="resendBtn">시트에 안 보이면 다시 전송하기</button>
@@ -587,7 +587,7 @@
       </section>
 
       <section class="card" aria-labelledby="weekTitle">
-        <h2 class="section-title" id="weekTitle">이번 주 기상 기록</h2>
+        <h2 class="section-title" id="weekTitle">이번 주 시청 기록</h2>
         <div class="week-grid" id="weekGrid"></div>
         <p class="reward-foot" id="rewardFoot"></p>
       </section>
@@ -700,7 +700,7 @@
           const index = list.length > 0 ? dayOffset % list.length : 0;
           const video = list[index] || {
             id: "v01",
-            title: "오늘의 기상 영상",
+            title: "오늘의 영상",
             file: "./videos/morning_01.mp4",
             note: "좋은 아침입니다!",
           };
@@ -795,8 +795,8 @@
             completeBtn.disabled = true;
             completeBtnLabel.textContent =
               syncStatus === "sent"
-                ? `오늘 기상 전송 요청됨 (${todayRec.time})`
-                : `오늘 기상 완료 (${todayRec.time})`;
+                ? `오늘 시청 전송 요청됨 (${todayRec.time})`
+                : `오늘 영상 봤어요 (${todayRec.time})`;
             watchHint.textContent =
               syncStatus === "sent"
                 ? "시트 전송을 요청했습니다. 시트에 안 보이면 아래 다시 전송을 누르세요."
@@ -807,7 +807,7 @@
           if (ratio >= 1 || unlocked) {
             unlocked = true;
             completeBtn.disabled = false;
-            completeBtnLabel.textContent = `${cfg.kids[activeKidId].name} · 오늘 기상 완료 누르기`;
+            completeBtnLabel.textContent = `${cfg.kids[activeKidId].name} · 오늘 영상 봤어요 누르기`;
             watchHint.textContent = "시청 완료! 아래 버튼을 눌러 출석을 기록하세요.";
           } else {
             const remain = Math.max(1, Math.ceil(requiredSeconds - watchedSeconds));
@@ -950,7 +950,7 @@
         videoEl.addEventListener("play", enterFullscreen);
 
         videoEl.addEventListener("ended", () => {
-          // 끝나면 전체 화면을 풀어 '기상 완료' 버튼이 바로 보이게 한다.
+          // 끝나면 전체 화면을 풀어 '영상 봤어요' 버튼이 바로 보이게 한다.
           exitFullscreen();
           // 끝까지 건너뛴 경우(실제 시청 부족)는 열지 않는다.
           if (!cfg.requireFullWatch || watchedSeconds >= requiredSeconds - 2) {

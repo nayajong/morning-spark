@@ -45,7 +45,7 @@ window.MORNING_CONFIG = {
         { id: "ms01", title: "아침 3분, 무료 알바", file: "./videos/ms/day1.mp4", note: "첫 3분은 네가 먼저 챙기기!" },
         { id: "ms02", title: "기타 F코드 지직 소리의 비밀", file: "./videos/ms/day2.mp4", note: "막히는 소리 = 전선 깔리는 소리" },
         { id: "ms03", title: "쪽팔린 3초 리플레이", file: "./videos/ms/day3.mp4", note: "3초만 뜯어보고 다음 판 이기기" },
-        { id: "ms04", title: "몸통 없는 기타", file: "./videos/ms/day4.mp4", note: "기타 몸통 없이도 소리가 날까?" },
+        { id: "ms04", title: "몸통 없는 기타", file: "./videos/ms/day4.mp4?v=live-riff", note: "기타 몸통 없이도 소리가 날까?" },
       ],
     },
   },

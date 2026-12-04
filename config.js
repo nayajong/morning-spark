@@ -32,6 +32,7 @@ window.MORNING_CONFIG = {
         { id: "hs02", title: "AI 숙제 = 헬스장 대리 리프팅", file: "./videos/hs/day2.mp4", note: "오늘 네 뇌가 직접 든 무게는?" },
         { id: "hs03", title: "부자 룩 vs 결제 버튼", file: "./videos/hs/day3.mp4", note: "지갑 여는 쪽? 판 짜는 쪽?" },
         { id: "hs04", title: "4,032달러에 팔린 곰", file: "./videos/hs/day4.mp4", note: "가격표를 가려도 어느 쪽인지 보이지?" },
+        { id: "hs06", title: "옷장에 걸린 재킷", file: "./videos/hs/day6.mp4", note: "집에 와서도 이 재킷을 입고 싶을까?" },
       ],
     },
     ms: {
@@ -46,6 +47,7 @@ window.MORNING_CONFIG = {
         { id: "ms02", title: "기타 F코드 지직 소리의 비밀", file: "./videos/ms/day2.mp4", note: "막히는 소리 = 전선 깔리는 소리" },
         { id: "ms03", title: "쪽팔린 3초 리플레이", file: "./videos/ms/day3.mp4", note: "3초만 뜯어보고 다음 판 이기기" },
         { id: "ms04", title: "몸통 없는 기타", file: "./videos/ms/day4.mp4?v=live-riff", note: "기타 몸통 없이도 소리가 날까?" },
+        { id: "ms06", title: "프라임 밴달과 타이머", file: "./videos/ms/day6.mp4", note: "타이머가 줄어들 때 무기 스펙도 달라질까?" },
       ],
     },
   },

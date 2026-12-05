@@ -29,6 +29,9 @@ window.MORNING_CONFIG = {
       hs: { id: "exam-h4", title: "시험 첫날, 아는 문제부터 하나씩", file: "./videos/hs/exam-h4.mp4", note: "아는 문제부터 평소 하던 대로 하나씩 풀어 보기" },
       ms: { id: "exam-m4", title: "문제지 5번, OMR도 5번", file: "./videos/ms/exam-m4.mp4", note: "찍기 전에 문제지와 OMR의 번호가 같은지 확인하기" },
     },
+    "20261211": {
+      hs: { id: "exam-h5", title: "어제 답은 이따가", file: "./videos/hs/exam-h5.mp4", note: "지금은 오늘 볼 과목만 보고 평소처럼 시작하기" },
+    },
   },
   // 평일 순서 기준일(월요일) = Day1
   rotationStartDate: "2026-11-30",

@@ -14,6 +14,10 @@ window.MORNING_CONFIG = {
       hs: { id: "exam-h0", title: "일요일 공부를 목요일까지 기억하는 법", file: "./videos/hs/exam-h0.mp4", note: "같은 4시간을 사흘에 나눠 보기" },
       ms: { id: "exam-m0", title: "시험 사흘 전, 오늘은 세 칸", file: "./videos/ms/exam-m0.mp4", note: "몇 시에 뭘 할지 세 칸만 정하기" },
     },
+    "20261207": {
+      hs: { id: "exam-h1", title: "책 덮고 백지에 딱 3분", file: "./videos/hs/exam-h1.mp4", note: "한 단원이 끝나면 기억나는 핵심을 적어 보기" },
+      ms: { id: "exam-m1", title: "어제 틀린 문제부터 다시 풀기", file: "./videos/ms/exam-m1.mp4", note: "답을 가리고 오답 세 문제를 다시 풀어 보기" },
+    },
   },
   // 평일 순서 기준일(월요일) = Day1
   rotationStartDate: "2026-11-30",

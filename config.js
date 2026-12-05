@@ -18,6 +18,9 @@ window.MORNING_CONFIG = {
       hs: { id: "exam-h1", title: "책 덮고 백지에 딱 3분", file: "./videos/hs/exam-h1.mp4", note: "한 단원이 끝나면 기억나는 핵심을 적어 보기" },
       ms: { id: "exam-m1", title: "어제 틀린 문제부터 다시 풀기", file: "./videos/ms/exam-m1.mp4", note: "답을 가리고 오답 세 문제를 다시 풀어 보기" },
     },
+    "20261209": {
+      hs: { id: "exam-h3", title: "시험 전날, 놓친 것만 세 곳에서 확인하기", file: "./videos/hs/exam-h3.mp4", note: "학교 프린트, 수업 필기, 틀렸던 문제에서 빈틈을 한 번씩 확인해 보기" },
+    },
   },
   // 평일 순서 기준일(월요일) = Day1
   rotationStartDate: "2026-11-30",

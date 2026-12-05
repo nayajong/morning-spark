@@ -690,6 +690,7 @@
           return count;
         }
         const dayOffset = weekdaysBetween(cfg.rotationStartDate, todayIso);
+        const paramDay = (params.get("day") || "").trim();
 
         function videoListFor(kidId) {
           const own = cfg.kids[kidId] && cfg.kids[kidId].videos;
@@ -697,7 +698,15 @@
         }
         function videoFor(kidId) {
           const list = videoListFor(kidId);
-          const index = list.length > 0 ? dayOffset % list.length : 0;
+          let index = list.length > 0 ? dayOffset % list.length : 0;
+          if (/^\d+$/.test(paramDay) && list.length > 0) {
+            const targetId = kidId + paramDay.padStart(2, "0");
+            const fileToken = "day" + paramDay + ".mp4";
+            const matched = list.findIndex(
+              (v) => v && (v.id === targetId || (v.file || "").includes(fileToken))
+            );
+            if (matched >= 0) index = matched;
+          }
           const video = list[index] || {
             id: "v01",
             title: "오늘의 영상",

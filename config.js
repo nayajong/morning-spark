@@ -8,6 +8,13 @@
 window.MORNING_CONFIG = {
   familyTitle: "우리집 아침 25초",
   demoMode: false,
+
+  examVideos: {
+    "20261206": {
+      hs: { id: "exam-h0", title: "일요일 공부를 목요일까지 기억하는 법", file: "./videos/hs/exam-h0.mp4", note: "같은 4시간을 사흘에 나눠 보기" },
+      ms: { id: "exam-m0", title: "시험 사흘 전, 오늘은 세 칸", file: "./videos/ms/exam-m0.mp4", note: "몇 시에 뭘 할지 세 칸만 정하기" },
+    },
+  },
   // 평일 순서 기준일(월요일) = Day1
   rotationStartDate: "2026-11-30",
   // 최소 시청 시간(초). 영상 길이가 이보다 짧으면 영상 길이의 80% 시청 시 완료 버튼이 열립니다.

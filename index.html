@@ -593,7 +593,7 @@
       </section>
     </main>
 
-    <script src="./config.js"></script>
+    <script src="./config.js?v=20261206"></script>
     <script>
       (() => {
         const cfg = window.MORNING_CONFIG;
@@ -696,7 +696,11 @@
           const own = cfg.kids[kidId] && cfg.kids[kidId].videos;
           return own && own.length ? own : cfg.videos || [];
         }
+        const examDate = (params.get("exam") || "").trim();
+
         function videoFor(kidId) {
+          const exam = /^\d{8}$/.test(examDate) && cfg.examVideos?.[examDate]?.[kidId];
+          if (exam) return { video: exam, index: 0, total: 1, isExam: true };
           const list = videoListFor(kidId);
           let index = list.length > 0 ? dayOffset % list.length : 0;
           if (/^\d+$/.test(paramDay) && list.length > 0) {
@@ -756,7 +760,7 @@
           const changed = picked.video.file !== todayVideo.file || !videoEl.getAttribute("src");
           todayVideo = picked.video;
           videoTitle.textContent = todayVideo.title;
-          rotationTag.textContent = `${picked.index + 1} / ${picked.total}`;
+          rotationTag.textContent = picked.isExam ? "시험기간 특집" : `${picked.index + 1} / ${picked.total}`;
           expectedFilePath.textContent = todayVideo.file.replace("./", "web/");
           if (!cfg.demoMode && changed) {
             watchedSeconds = 0;

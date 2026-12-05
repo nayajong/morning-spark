@@ -25,6 +25,10 @@ window.MORNING_CONFIG = {
       hs: { id: "exam-h3", title: "시험 전날, 놓친 것만 세 곳에서 확인하기", file: "./videos/hs/exam-h3.mp4", note: "학교 프린트, 수업 필기, 틀렸던 문제에서 빈틈을 한 번씩 확인해 보기" },
       ms: { id: "exam-m3", title: "막히면 별표 치고 넘기기", file: "./videos/ms/exam-m3.mp4", note: "아는 문제부터 풀고 별표를 쳐둔 문제로 돌아오기" },
     },
+    "20261210": {
+      hs: { id: "exam-h4", title: "시험 첫날, 아는 문제부터 하나씩", file: "./videos/hs/exam-h4.mp4", note: "아는 문제부터 평소 하던 대로 하나씩 풀어 보기" },
+      ms: { id: "exam-m4", title: "문제지 5번, OMR도 5번", file: "./videos/ms/exam-m4.mp4", note: "찍기 전에 문제지와 OMR의 번호가 같은지 확인하기" },
+    },
   },
   // 평일 순서 기준일(월요일) = Day1
   rotationStartDate: "2026-11-30",

@@ -593,7 +593,7 @@
       </section>
     </main>
 
-    <script src="./config.js?v=20261207"></script>
+    <script src="./config.js?v=20261206-exam-auto"></script>
     <script>
       (() => {
         const cfg = window.MORNING_CONFIG;
@@ -696,10 +696,17 @@
           const own = cfg.kids[kidId] && cfg.kids[kidId].videos;
           return own && own.length ? own : cfg.videos || [];
         }
-        const examDate = (params.get("exam") || "").trim();
+        const todayCompact = todayIso.replace(/-/g, "");
+        const paramExam = (params.get("exam") || "").trim();
 
         function videoFor(kidId) {
-          const exam = /^\d{8}$/.test(examDate) && cfg.examVideos?.[examDate]?.[kidId];
+          // ?exam=YYYYMMDD가 있으면 그 날짜 우선, 없으면 ?day=N 미지정 시 오늘(KST) 날짜의 examVideos 자동 적용
+          const targetExamDate = /^\d{8}$/.test(paramExam)
+            ? paramExam
+            : !/^\d+$/.test(paramDay)
+              ? todayCompact
+              : "";
+          const exam = targetExamDate && cfg.examVideos?.[targetExamDate]?.[kidId];
           if (exam) return { video: exam, index: 0, total: 1, isExam: true };
           const list = videoListFor(kidId);
           let index = list.length > 0 ? dayOffset % list.length : 0;

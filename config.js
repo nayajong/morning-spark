@@ -43,6 +43,10 @@ window.MORNING_CONFIG = {
       hs: { id: "exam-h6", title: "답을 바꿔도 되는 순간", file: "./videos/hs/exam-h6.mp4", note: "지문에서 분명한 근거를 찾았다면 검토를 믿기" },
       ms: { id: "dec14-ms", mode: "regular", title: "지금 하는 건 게임일까, 본전 생각일까", file: "./videos/ms/dec14-ms.mp4", note: "다시 플레이를 누르려는 이유 한 번 생각하기" },
     },
+    "20261215": {
+      hs: { id: "exam-h7", title: "막히면 아는 문제부터", file: "./videos/hs/exam-h7.mp4", note: "별표를 치고 지금 풀 수 있는 문제부터" },
+      ms: { id: "dec15-ms", mode: "regular", title: "노래가 시작될 때 내가 한 음을 빼 봤어", file: "./videos/ms/dec15-ms.mp4", note: "친구 첫 음을 듣고 다음 박에 기타를 얹기" },
+    },
   },
   // 평일 순서 기준일(월요일) = Day1
   rotationStartDate: "2026-11-30",

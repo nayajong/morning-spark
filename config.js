@@ -41,7 +41,7 @@ window.MORNING_CONFIG = {
     },
     "20261214": {
       hs: { id: "exam-h6", title: "답을 바꿔도 되는 순간", file: "./videos/hs/exam-h6.mp4", note: "지문에서 분명한 근거를 찾았다면 검토를 믿기" },
-      ms: { id: "dec14-ms", title: "지금 하는 건 게임일까, 본전 생각일까", file: "./videos/ms/dec14-ms.mp4", note: "다시 플레이를 누르려는 이유 한 번 생각하기" },
+      ms: { id: "dec14-ms", mode: "regular", title: "지금 하는 건 게임일까, 본전 생각일까", file: "./videos/ms/dec14-ms.mp4", note: "다시 플레이를 누르려는 이유 한 번 생각하기" },
     },
   },
   // 평일 순서 기준일(월요일) = Day1

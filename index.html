@@ -707,7 +707,7 @@
               ? todayCompact
               : "";
           const exam = targetExamDate && cfg.examVideos?.[targetExamDate]?.[kidId];
-          if (exam) return { video: exam, index: 0, total: 1, isExam: true };
+          if (exam) return { video: exam, index: 0, total: 1, isExam: exam.mode !== "regular" };
           const list = videoListFor(kidId);
           let index = list.length > 0 ? dayOffset % list.length : 0;
           if (/^\d+$/.test(paramDay) && list.length > 0) {

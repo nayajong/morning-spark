@@ -31,6 +31,7 @@ window.MORNING_CONFIG = {
     },
     "20261211": {
       hs: { id: "exam-h5", title: "어제 답은 이따가", file: "./videos/hs/exam-h5.mp4", note: "지금은 오늘 볼 과목만 보고 평소처럼 시작하기" },
+      ms: { id: "dec11-after-exam", title: "오늘은 기타부터", file: "./videos/ms/dec11-after-exam.mp4", note: "시험 보는 동안 미뤄 뒀던 일 하나 해 보기" },
     },
   },
   // 평일 순서 기준일(월요일) = Day1

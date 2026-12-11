@@ -43,9 +43,11 @@ window.MORNING_CONFIG = {
       ms: { id: "dec15-ms", mode: "regular", title: "노래가 시작될 때 내가 한 음을 빼 봤어", file: "./videos/ms/dec15-ms.mp4", note: "친구 첫 음을 듣고 다음 박에 기타를 얹기" },
     },
     "20261214": {
+      ms: { id: "math-1", mode: "regular", title: "넌 이미 수학을 하고 있어 ① · 넌 그걸 어떻게 알았어?", file: "./videos/ms/math-1.mp4", note: "게임에서 내가 먼저 확인한 정보 떠올리기" },
       hs: { id: "exam-h6", title: "답을 바꿔도 되는 순간", file: "./videos/hs/exam-h6.mp4", note: "지문에서 분명한 근거를 찾았다면 검토를 믿기" },
     },
     "20261215": {
+      ms: { id: "math-2", mode: "regular", title: "넌 이미 수학을 하고 있어 ② · 방금 네가 한 게 수학이야", file: "./videos/ms/math-2.mp4", note: "다음 라운드에 필요한 크레드부터 계산하기" },
       hs: { id: "exam-h7", title: "막히면 아는 문제부터", file: "./videos/hs/exam-h7.mp4", note: "별표를 치고 지금 풀 수 있는 문제부터" },
     },
   },

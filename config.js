@@ -50,6 +50,10 @@ window.MORNING_CONFIG = {
       ms: { id: "math-2", mode: "regular", title: "넌 이미 수학을 하고 있어 ② · 방금 네가 한 게 수학이야", file: "./videos/ms/math-2.mp4", note: "다음 라운드에 필요한 크레드부터 계산하기" },
       hs: { id: "exam-h7", title: "막히면 아는 문제부터", file: "./videos/hs/exam-h7.mp4", note: "별표를 치고 지금 풀 수 있는 문제부터" },
     },
+    "20261216": {
+      ms: { id: "dec16-ms", mode: "regular", title: "기타와 드럼이 다시 만나는 순간", file: "./videos/ms/dec16-ms.mp4", note: "기타 3박과 드럼 4박의 첫 음이 다시 맞는 순간 들어 보기" },
+      hs: { id: "exam-h8", title: "마지막 종이 울릴 때까지", file: "./videos/hs/exam-h8.mp4", note: "마지막 교시 종이 울리기 전까지 문제 조건과 답안지 번호 확인하기" },
+    },
   },
   // 평일 순서 기준일(월요일) = Day1
   rotationStartDate: "2026-11-30",

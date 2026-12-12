@@ -58,6 +58,10 @@ window.MORNING_CONFIG = {
       ms: { id: "dec17-ms", mode: "regular", title: "기타를 다시 잡게 만든 한 줄", file: "./videos/ms/dec17-ms.mp4", note: "꿈 옆에 첫 방해물과 그때 할 행동 적어 보기" },
       hs: { id: "dec17-hs", mode: "regular", title: "직업 이름보다 먼저 떠오른 문제", file: "./videos/hs/dec17-hs.mp4", note: "내가 직접 바꿔 보고 싶은 불편함 하나 적어 보기" },
     },
+    "20261218": {
+      ms: { id: "dec18-ms", mode: "regular", title: "녹음된 내 목소리는 왜 딴사람 같을까?", file: "./videos/ms/dec18-ms.mp4", note: "잠깐 귀를 막고 한마디 말하며 머리뼈 울림 느껴 보기" },
+      hs: { id: "dec18-hs", mode: "regular", title: "잔돈인 줄 알았는데, 1년 치를 모으니", file: "./videos/hs/dec18-hs.mp4", note: "습관 소비 1회 가격에 1년을 곱해 진짜 갖고 싶은 물건과 나란히 놓아 보기" },
+    },
   },
   // 평일 순서 기준일(월요일) = Day1
   rotationStartDate: "2026-11-30",

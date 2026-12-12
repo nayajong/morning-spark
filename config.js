@@ -54,6 +54,10 @@ window.MORNING_CONFIG = {
       ms: { id: "dec16-ms", mode: "regular", title: "기타와 드럼이 다시 만나는 순간", file: "./videos/ms/dec16-ms.mp4", note: "기타 3박과 드럼 4박의 첫 음이 다시 맞는 순간 들어 보기" },
       hs: { id: "exam-h8", title: "마지막 종이 울릴 때까지", file: "./videos/hs/exam-h8.mp4", note: "마지막 교시 종이 울리기 전까지 문제 조건과 답안지 번호 확인하기" },
     },
+    "20261217": {
+      ms: { id: "dec17-ms", mode: "regular", title: "기타를 다시 잡게 만든 한 줄", file: "./videos/ms/dec17-ms.mp4", note: "꿈 옆에 첫 방해물과 그때 할 행동 적어 보기" },
+      hs: { id: "dec17-hs", mode: "regular", title: "직업 이름보다 먼저 떠오른 문제", file: "./videos/hs/dec17-hs.mp4", note: "내가 직접 바꿔 보고 싶은 불편함 하나 적어 보기" },
+    },
   },
   // 평일 순서 기준일(월요일) = Day1
   rotationStartDate: "2026-11-30",

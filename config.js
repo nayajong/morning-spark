@@ -62,6 +62,10 @@ window.MORNING_CONFIG = {
       ms: { id: "dec18-ms", mode: "regular", title: "녹음된 내 목소리는 왜 딴사람 같을까?", file: "./videos/ms/dec18-ms.mp4", note: "잠깐 귀를 막고 한마디 말하며 머리뼈 울림 느껴 보기" },
       hs: { id: "dec18-hs", mode: "regular", title: "잔돈인 줄 알았는데, 1년 치를 모으니", file: "./videos/hs/dec18-hs.mp4", note: "습관 소비 1회 가격에 1년을 곱해 진짜 갖고 싶은 물건과 나란히 놓아 보기" },
     },
+    "20261221": {
+      ms: { id: "dec21-ms", mode: "regular", title: "잘하는 판만 돌면 경험치가 0인 이유", file: "./videos/ms/dec21-ms.mp4", note: "이미 잘 되는 구간 말고, 살짝 막히는 한 칸부터 딱 5분 먼저 해 보기 (Ericsson 등 1993 · Bjork 1994)" },
+      hs: { id: "dec21-hs", mode: "regular", title: "시험이 끝나면 공부가 하기 싫어지는 진짜 이유", file: "./videos/hs/dec21-hs.mp4", note: "오늘 펼치는 한 페이지가 내가 살아갈 세상 어디에 쓰일지 내 말로 한 줄 연결해 보기 (Howard 등 2021 · Hulleman & Harackiewicz 2009)" },
+    },
   },
   // 평일 순서 기준일(월요일) = Day1
   rotationStartDate: "2026-11-30",

@@ -66,6 +66,10 @@ window.MORNING_CONFIG = {
       ms: { id: "dec21-ms", mode: "regular", title: "잘하는 판만 돌면 경험치가 0인 이유", file: "./videos/ms/dec21-ms.mp4", note: "이미 잘 되는 구간 말고, 살짝 막히는 한 칸부터 딱 5분 먼저 해 보기 (Ericsson 등 1993 · Bjork 1994)" },
       hs: { id: "dec21-hs", mode: "regular", title: "시험이 끝나면 공부가 하기 싫어지는 진짜 이유", file: "./videos/hs/dec21-hs.mp4", note: "오늘 펼치는 한 페이지가 내가 살아갈 세상 어디에 쓰일지 내 말로 한 줄 연결해 보기 (Howard 등 2021 · Hulleman & Harackiewicz 2009)" },
     },
+    "20261222": {
+      ms: { id: "dec22-ms", mode: "regular", title: "주말에 2시간 몰아치기 vs 매일 15분, 누가 더 빨라질까?", file: "./videos/ms/dec22-ms.mp4", note: "주말까지 미루기 전에, 오늘 저녁 딱 15분만 먼저 건드려 보기 (Cepeda 등 2006 · Bjork 1994)" },
+      hs: { id: "dec22-hs", mode: "regular", title: "똑같은 화면을 보는데, 누구는 끌려가고 누구는 판을 읽는다", file: "./videos/hs/dec22-hs.mp4", note: "오늘 마주치는 매장·앱 중 딱 하나만 설계자 눈으로 물어보기: 이건 왜 이렇게 만들어 놨을까? (Bryan & Yeager 2016 · Bryan 등 2019)" },
+    },
   },
   // 평일 순서 기준일(월요일) = Day1
   rotationStartDate: "2026-11-30",
